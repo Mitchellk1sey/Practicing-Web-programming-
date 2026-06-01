@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab: Variables, Conditionals, loops and functions</title>
+</head>
+<body>
+
+<p class="output1"></p>
+<p class="output2"></p>
+<p class="output4"></p>
+<p class="output5"></p>
+<p class="output6"></p>
+
+<script>
+/* task 1 */
+let number = prompt('enter a number');
+document.querySelector('.output1').textContent = 'quantity: ' + number;
+let percent = prompt('enter a percentage');
+let result = (number * percent) / 100;
+document.querySelector('.output1').innerHTML = 'quantity: ' + number + '<br>' + percent + '% of quantity, ' + number + ', is ' + result;
+
+/* task 2 */
+let grade = Number(prompt('enter grade 1-100'));
+let letterA;
+
+if (grade >= 91) letterA = 'a';
+else if (grade >= 81) letterA = 'b';
+else if (grade >= 71) letterA = 'c';
+else if (grade >= 61) letterA = 'd';
+else letterA = 'f';
+
+//switch
+let letterB;
+switch (true) {
+    case grade >= 91: letterB = 'a'; break;
+    case grade >= 81: letterB = 'b'; break;
+    case grade >= 71: letterB = 'c'; break;
+    case grade >= 61: letterB = 'd'; break;
+    default: letterB = 'f';
+}
+
+document.querySelector('.output2').innerHTML = '(a) ' + letterA + '<br>(b) ' + letterB;
+
+/* task 3 */
+let prof = prompt('enter professor name');
+let line = prompt('enter line to write');
+let times = Number(prompt('how many times'));
+for (let i = 1; i <= times; i++) {
+    console.log(i + ': ' + line);
+}
+
+/* task 4 */
+let prof2 = prompt('enter professor name');
+let line2 = prompt('enter line to write');
+let times2 = Number(prompt('how many times'));
+let count = 1;
+let text = '';
+while (count <= times2) {
+    text += count + ': ' + line2 + '<br>';
+    count++;
+}
+document.querySelector('.output4').innerHTML = text;
+
+/* task 5 */
+let prof3 = prompt('enter professor name');
+let line3 = prompt('enter line to write');
+let times3 = Number(prompt('how many times'));
+
+let doLines = () => {
+    let lines = '';
+    let x = 1;
+    while (x <= times3) {
+        lines += x + ': ' + line3 + '<br>';
+        x++;
+    }
+    document.querySelector('.output5').innerHTML = lines;
+};
+doLines();
+
+/* task 6 */
+let tables = '';
+
+// first way
+for (let a = 1; a <= 12; a++) {
+    for (let b = 1; b <= 12; b++) {
+        tables += a + ' x ' + b + ' = ' + (a*b) + '<br>';
+    }
+}
+
+// second way
+function showTable(n) {
+    for (let b = 1; b <= 12; b++) {
+        tables += n + ' x ' + b + ' = ' + (n*b) + '<br>';
+    }
+}
+for (let a = 1; a <= 12; a++) {
+    showTable(a);
+}
+
+// third way
+let allTables = (stop) => {
+    for (let a = 1; a <= 12; a++) {
+        oneTable(a, stop);
+    }
+};
+let oneTable = (n, stop) => {
+    for (let b = 1; b <= stop; b++) {
+        tables += n + ' x ' + b + ' = ' + (n*b) + '<br>';
+    }
+};
+allTables(12);
+
+document.querySelector('.output6').innerHTML = tables;
+
+/*
+task 7
+
+hoisting is when javascript kind of "moves" things to the top before it runs.
+it doesn’t move the code, but it acts like the declarations were already there.
+
+function example:
+sayHi();
+function sayHi() {
+    console.log('hi');
+}
+
+variable example:
+console.log(num); // shows undefined
+var num = 5;
+
+ecma fixed some of this by adding let and const.
+they don’t get hoisted the same way, so you can’t use them before they are made.
+*/
+
+</script>
+
+</body>
+</html>
